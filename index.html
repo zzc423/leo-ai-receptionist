@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Leo — AI Sales Assistant for Global Sellers</title>
-<meta name="description" content="AI sales assistant on WhatsApp, Telegram and Email. Answers every customer inquiry in 3 seconds — in your customer's language, with your product knowledge, never overpromising.">
+<title>Leo — AI Sales Assistant / 定制接待 · AI 业务员</title>
+<meta name="description" content="AI sales assistant on WhatsApp, Telegram and Email. 3-second response, your knowledge base, guardrails baked in. / 7×24 AI 业务员，3 秒接住海外询盘。">
 <style>
+
 :root { --ink:#111418; --sub:#5b6470; --line:#e5e8ec; --bg:#fff; --alt:#f6f7f9; --acc:#0e8a5f; }
 * { box-sizing:border-box; margin:0; padding:0; }
 html { scroll-behavior:smooth; }
@@ -64,9 +65,41 @@ a.tg-float:hover { transform:translateY(-2px); }
 .qrcard .s { font-size:11.5px; color:var(--sub); margin-top:4px; }
 .cta2 .qrcard { background:#fff; }
 
+
 </style>
+
+<div id="langsw">
+  <button id="sw-en" class="sw on">EN</button><button id="sw-zh" class="sw">中文</button>
+</div>
+<script>
+function setLang(l) {
+  document.getElementById('page-en').style.display = l === 'en' ? 'block' : 'none'
+  document.getElementById('page-zh').style.display = l === 'zh' ? 'block' : 'none'
+  document.documentElement.lang = l === 'en' ? 'en' : 'zh'
+  document.getElementById('sw-en').classList.toggle('on', l === 'en')
+  document.getElementById('sw-zh').classList.toggle('on', l === 'zh')
+  try { localStorage.setItem('leo-lang', l) } catch (e) {}
+}
+(function () {
+  var l = 'en'
+  try { l = localStorage.getItem('leo-lang') || 'en' } catch (e) {}
+  document.getElementById('sw-en').onclick = function () { setLang('en') }
+  document.getElementById('sw-zh').onclick = function () { setLang('zh') }
+  setLang(l)
+})()
+</script>
+<style>
+#langsw { position:fixed; top:16px; right:16px; z-index:200; background:#fff;
+  border:1px solid #e5e8ec; border-radius:50px; padding:4px; display:flex; box-shadow:0 4px 14px #0001; }
+#langsw .sw { border:none; background:transparent; padding:6px 14px; font-size:13px;
+  font-weight:600; cursor:pointer; border-radius:50px; color:#5b6470; }
+#langsw .sw.on { background:#0e8a5f; color:#fff; }
+</style>
+
 </head>
 <body>
+<div id="page-en">
+
 <div class="hero wrap">
   <div class="kicker">LEO · AI SALES ASSISTANT SERVICE</div>
   <h1>Your customers are global.<br>Your <span class="hl">business hours</span> aren't.</h1>
@@ -157,5 +190,109 @@ a.tg-float:hover { transform:translateY(-2px); }
 
 <footer class="wrap">© 2026 Leo · Sources noted on page · We promise response speed, never inquiry volume</footer>
 <a class="tg-float" href="https://t.me/zhang_zenith_bot" target="_blank">✈️ Telegram demo</a>
+
+</div>
+<div id="page-zh" style="display:none">
+
+<div class="hero wrap">
+  <div class="kicker">定制接待 · AI 业务员服务</div>
+  <h1>你不缺询盘，<br>缺的是<span class="hl">半夜有人接询盘</span>。</h1>
+  <p class="s">基于你的产品资料定制的 AI 业务员，接在 WhatsApp / Telegram / 邮箱上——客户半夜发来询盘，3 秒收到专业回复。报价不乱承诺，强意向自动推给你，早上醒来聊天记录全是中文翻译。</p>
+  <div class="cta">
+    <a class="btn p" href="https://t.me/zhang_zenith_bot" target="_blank">Telegram 直接体验 →</a>
+    <a class="btn s" href="#demo">先看真实演示 ↓</a>
+  </div>
+  <div class="note">来源标注：页面数据均带研究出处 · 演示为真实运行记录</div>
+  <div class="note">服务内容：定制搭建 + 月度托管 · 交付以验收为准</div>
+</div>
+
+<section class="wrap">
+  <div class="k">WHY NOW</div>
+  <h2>询盘响应速度，直接决定成交</h2>
+  <p class="lead">哈佛商业评论（HBR）研究团队审计了 2241 家公司得出以下结论——这不是我们的宣传，是行业现状：</p>
+  <div class="stats">
+    <div class="stat"><div class="n">21<small>×</small></div><div class="t">5 分钟内回复 vs 30 分钟，成交概率差距</div><div class="src">HBR《The Short Life of Online Sales Leads》</div></div>
+    <div class="stat"><div class="n">42<small>小时</small></div><div class="t">企业对询盘的平均首次响应时间</div><div class="src">同上研究，n=2241</div></div>
+    <div class="stat"><div class="n">4.7<small>%</small></div><div class="t">能做到 5 分钟内回复的公司比例</div><div class="src">同上研究</div></div>
+    <div class="stat"><div class="n">400<small>%</small></div><div class="t">
+<div class="t">响应从 5 分钟拖到 10 分钟的成交概率损失</div><div class="src">Lead Response Management 研究</div></div>
+  </div>
+</section>
+
+<section class="wrap" id="demo">
+  <div class="k">LIVE DEMO</div>
+  <h2>真实运行记录</h2>
+  <p class="lead">以下是真实系统的一段完整对话（2026-12-08，未剪辑）。客户英文询盘 → AI 业务员 Leo 3 秒接待 → 话术规则内运行。</p>
+  <div class="chatwrap">
+    <div class="phone">
+      <div class="phead">WhatsApp · 真实测试</div>
+      <div class="day">2026-12-08</div>
+      <div class="msg in">Hi, Mr Zhang.<span class="time">客户 · 16:09</span></div>
+      <div class="msg out">Hi there! Leo here - Mr Zhang's assistant. How can I help you today?<span class="time">Leo · 16:09</span></div>
+      <div class="msg in">Nice to meet you, Robot Zang! Just so I can point Mr Zhang in the right direction - what's your business, and what are you looking for from us? A quick line on your company and needs is plenty to start.<span class="time">客户 · 16:09</span></div>
+      <div class="msg out">This is Robot Zang.<span class="time">Leo · 16:09</span></div>
+    </div>
+    <div class="chatnote">真实记录里客户随后主动追问合作方向——AI 接住首轮后，强意向客户等你亲自跟进。聊天后台全中文翻译，不放心英文的老板也能全程看懂。</div>
+  </div>
+  <div class="stats" style="margin-top:28px">
+    <div class="stat"><div class="n">3<small>秒</small></div><div class="t">客户发问到收到回复</div><div class="src">本系统真实计时</div></div>
+    <div class="stat"><div class="n">7×24</div><div class="t">全年无休，节假日照常值班</div><div class="src">托管服务包含</div></div>
+    <div class="stat"><div class="n">100<small>%</small></div><div class="t">对话留存中文翻译，随时可审计</div><div class="src">聚合后台</div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="k">FEATURES</div>
+  <h2>管嘴的规则写死在系统里</h2>
+  <p class="lead">和通用客服 bot 的本质区别：每一家的报价规则、话术节奏、转人工节点，都是搭建时按你的规矩定的。</p>
+  <div class="feats">
+    <div class="feat"><div class="ic">🌐</div><h3>三渠道全接</h3><p>WhatsApp / Telegram / 邮箱统一接入，客户用哪个都行，一个后台全看懂。</p></div>
+    <div class="feat"><div class="ic">📚</div><h3>按你家的知识库答</h3><p>用你的产品资料、规格、FAQ 定制，不胡编——不知道的它说「确认后答复」。</p></div>
+    <div class="feat"><div class="ic">🔒</div><h3>话术红线可控</h3><p>报价/交期/合同一律不承诺，强意向自动铺垫「老板亲自跟进」。</p></div>
+    <div class="feat"><div class="ic">🈶</div><h3>中文后台</h3><p>全部对话带中文翻译，你写中文一键翻英文发出去，不放心英文也能全程接管。</p></div>
+    <div class="feat"><div class="ic">🛡</div><h3>防滥用</h3><p>恶意刷消息、烧 token 的行为有限频/黑名单/日限额四道闸拦着。</p></div>
+    <div class="feat"><div class="ic">📊</div><h3>托管周报</h3><p>每周一份中文周报：询盘数、AI 接住数、转人工数、线索清单。</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="k">HOW IT WORKS</div>
+  <h2>四步上线</h2>
+  <div class="steps">
+    <div class="step"><div class="no">STEP 1</div><h3>发我产品资料</h3><p>产品目录、规格、FAQ、报价规矩——你有什么发什么。</p></div>
+    <div class="step"><div class="no">STEP 2</div><h3>1 天定制搭建</h3><p>知识库 + 人设 + 话术规则 + 渠道接入，一天内交付测试版。</p></div>
+    <div class="step"><div class="no">STEP 3</div><h3>验收上线</h3><p>你亲自考官：问它刁钻问题，答得不过关就返工，过关才上线。</p></div>
+    <div class="step"><div class="no">STEP 4</div><h3>托管 + 中文周报</h3><p>7×24 盯守，每周中文周报：询盘数、接住数、转人工数、线索清单。</p></div>
+  </div>
+</section>
+
+<section class="wrap faq">
+  <div class="k">FAQ</div>
+  <h2>老板最关心的五个问题</h2>
+  <div class="qa"><div class="q">AI 会不会乱说话得罪客户？</div><div class="a">不会。报价、交期、合同一律不承诺，只回「确认后答复」并推给你。管嘴的规则是搭建时写死的，这是和通用客服 bot 的本质区别。</div></div>
+  <div class="qa"><div class="q">WhatsApp 会不会被封号？</div><div class="a">你的号走 Meta 官方 Cloud API，不是外挂协议；API 费用在报价里写明。封号风险为零。</div></div>
+  <div class="qa"><div class="q">跟市面上 AI 外贸 SaaS 比呢？</div><div class="a">SaaS 是通用模板，不懂你家的产品细节，话术也不受你控制。我们按你的资料定制知识库和话术规则，一天交付，外加中文后台和人工兜底。</div></div>
+  <div class="qa"><div class="q">贵不贵？</div><div class="a">一个能值夜班又懂英语的客服月薪至少 6000，还要休班。这里一年几千块，7×24 不请假。丢一单的损失就比全年费用贵。</div></div>
+  <div class="qa"><div class="q">跟我自己的客服团队冲突吗？</div><div class="a">不冲突。它值夜班和周末，白天照常你的团队上。夜间接住的每一条对话带中文翻译，早上交接给团队。</div></div>
+</section>
+
+<section class="wrap cta2" id="contact">
+  <div class="k" style="color:#5fe0aa">CONTACT</div>
+  <h2>把询盘现状跟我说说</h2>
+  <p class="lead">告诉我你现在用什么渠道接客户、半夜丢不丢消息，我给你一个诚实的方案——不合适我也会直说。</p>
+  <div class="qrwrap">
+      <div class="qrcard"><img src="qr-wa.png" alt="WhatsApp QR"><div class="t">微信扫码加 WhatsApp</div><div class="s">WhatsApp 咨询直达，Leo 即时回复</div></div>
+    </div>
+    <div class="row">
+    <div><b>邮箱</b>zhangzc423@163.com</div>
+    <div><b>Telegram</b>t.me/zhang_zenith_bot（机器人即时演示）</div>
+    
+  </div>
+</section>
+
+<footer class="wrap">© 2026 定制接待 · 数据出处见页面标注 · 本页不承诺询盘量，只承诺响应速度</footer>
+<a class="tg-float" href="https://t.me/zhang_zenith_bot" target="_blank">✈️ Telegram 咨询</a>
+
+</div>
 </body>
 </html>
