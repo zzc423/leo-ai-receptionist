@@ -57,6 +57,13 @@ a.tg-float { position:fixed; right:22px; bottom:74px; background:#229ED9; color:
   box-shadow:0 8px 24px #229ed966; z-index:99; }
 a.tg-float:hover { transform:translateY(-2px); }
 @media (max-width:760px){ a.tg-float{padding:12px 18px;font-size:14px;bottom:70px} }
+.qrwrap { display:flex; gap:26px; margin-top:30px; flex-wrap:wrap; align-items:center; }
+.qrcard { background:#fff; border-radius:16px; padding:18px; text-align:center; width:210px; }
+.qrcard img { width:100%; border-radius:8px; }
+.qrcard .t { font-size:13px; font-weight:600; margin-top:10px; }
+.qrcard .s { font-size:11.5px; color:var(--sub); margin-top:4px; }
+.cta2 .qrcard { background:#fff; }
+
 </style>
 </head>
 <body>
@@ -139,7 +146,10 @@ a.tg-float:hover { transform:translateY(-2px); }
   <div class="k" style="color:#5fe0aa">CONTACT</div>
   <h2>Tell me how inquiries reach you today</h2>
   <p class="lead">What channels, what hours, where do messages slip through? You'll get an honest answer — including "this won't help you" if that's true.</p>
-  <div class="row">
+  <div class="qrwrap">
+      <div class="qrcard"><img src="qr-wa.png" alt="WhatsApp QR"><div class="t">Scan to chat on WhatsApp</div><div class="s">Instant reply from Leo</div></div>
+    </div>
+    <div class="row">
     <div><b>Email</b>zhangzc423@163.com</div>
     <div><b>Telegram</b>t.me/zhang_zenith_bot (live bot demo)</div>
   </div>
